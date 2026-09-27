@@ -27,13 +27,21 @@ jobs:
           npm ci
           node node_modules/electron/install.js
 
+      # Spotlight and XProtect scan each disk image as it is mounted, which leaves
+      # hdiutil unable to detach it ("resource busy"). Keep both out of the way.
+      - name: Keep Spotlight and XProtect off the disk images
+        run: |
+          sudo mdutil -a -i off || true
+          (while true; do sudo pkill -9 XProtect >/dev/null 2>&1 || true; sleep 2; done) &
+
       - name: Build app (.dmg, arm64 and x64)
         run: |
           npm run build
-          # One architecture at a time: both disk images mount under the same volume
-          # name, and building them together leaves hdiutil unable to detach.
-          npx electron-builder --mac --arm64 --publish never
-          npx electron-builder --mac --x64 --publish never
+          # One architecture at a time, since both images mount under the same volume
+          # name; each is tried twice in case the volume is still busy.
+          for arch in arm64 x64; do
+            npx electron-builder --mac --$arch --publish never || npx electron-builder --mac --$arch --publish never
+          done
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
 
