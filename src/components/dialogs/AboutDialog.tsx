@@ -14,7 +14,8 @@ export default function AboutDialog() {
         <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-slate-600 dark:text-slate-400">
           PRISMA flow diagrams and research Gantt charts for students and researchers, with guided wizards, many designs and themes, and 4K image export.
         </p>
-        <p className="mt-5 text-[13px] font-medium">Copyright © 2026 Shahid Zafar (freedomsoft.uk)</p>
+        <p className="mt-5 text-[13px] text-slate-600 dark:text-slate-400">Developed by <b className="font-semibold text-slate-900 dark:text-white">Shahid Zafar</b>, Multimedia University, Malaysia</p>
+        <p className="mt-2 text-[13px] font-medium">Copyright © 2026 Shahid Zafar (freedomsoft.uk)</p>
         <p className="mt-1 max-w-sm text-[12px] leading-relaxed text-slate-500">
           Licensed under the PolyForm Strict License 1.0.0. Free for non-commercial use. Selling, commercial use, redistribution and modified versions are not permitted without written permission.
         </p>

@@ -2,7 +2,7 @@
   "name": "freedomresearchtools",
   "productName": "FreedomResearchTools",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "PRISMA flow diagrams and research Gantt charts for students and researchers, with guided wizards, many designs and themes, and 4K image export.",
   "author": {
     "name": "Shahid Zafar",
