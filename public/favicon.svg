@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="frtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+    <linearGradient id="frtgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#frtg)"/>
+  <rect x="8" y="8" width="240" height="120" rx="58" fill="url(#frtgl)"/>
+  <path d="M84 88v22M84 146v22" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <rect x="46" y="54" width="76" height="36" rx="9" fill="#fff"/>
+  <rect x="46" y="110" width="76" height="36" rx="9" fill="#fff"/>
+  <rect x="46" y="166" width="76" height="36" rx="9" fill="#fff"/>
+  <rect x="140" y="61" width="62" height="22" rx="11" fill="#fff" fill-opacity=".95"/>
+  <rect x="160" y="117" width="52" height="22" rx="11" fill="#fff" fill-opacity=".82"/>
+  <rect x="150" y="173" width="60" height="22" rx="11" fill="#fff" fill-opacity=".68"/>
+</svg>

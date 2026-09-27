@@ -1,0 +1,55 @@
+name: Build macOS
+
+# Builds the Mac installers (Apple Silicon and Intel) on GitHub's macOS
+# runners, runs the smoke test on the packaged app, and keeps the .dmg files
+# as workflow artifacts. The Windows installers (x64 and ARM64) are built on a
+# Windows PC; see the README.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  mac:
+    name: macOS (Apple Silicon and Intel)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          node node_modules/electron/install.js
+
+      - name: Build app (.dmg, arm64 and x64)
+        run: |
+          npm run build
+          npx electron-builder --mac --arm64 --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Smoke test on the packaged app
+        env:
+          SMOKE_EXE: release/mac-arm64/FreedomResearchTools.app/Contents/MacOS/FreedomResearchTools
+        run: node scripts/smoke.mjs
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-screenshots
+          path: scripts/.smoke/**
+          if-no-files-found: ignore
+          include-hidden-files: true
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: freedomresearchtools-mac
+          path: release/*.dmg

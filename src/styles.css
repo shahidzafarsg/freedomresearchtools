@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --color-brand-50: #effcf9;
+  --color-brand-100: #c9f4ec;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-ink-500: #4f46e5;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  @apply bg-slate-100 text-slate-800 antialiased select-none dark:bg-slate-950 dark:text-slate-200;
+  font-size: 13px;
+}
+
+input,
+textarea,
+select {
+  @apply select-text;
+}
+
+/* The preview's backdrop: a faint dot grid, like a drawing board. */
+.board {
+  background-color: #e8ebf0;
+  background-image: radial-gradient(#cfd5de 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .board {
+    background-color: #0b1120;
+    background-image: radial-gradient(#1e293b 1px, transparent 1px);
+  }
+}
+
+.field {
+  @apply w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-[13px] text-slate-800 outline-none transition
+    focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25
+    dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100;
+}
+.field:disabled {
+  @apply bg-slate-50 text-slate-500 dark:bg-slate-800/60 dark:text-slate-400;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-1.5 text-[13px] font-medium transition disabled:cursor-not-allowed disabled:opacity-50 bg-gradient-to-br from-brand-600 to-ink-500 text-white shadow-sm hover:brightness-110;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-1.5 text-[13px] font-medium transition disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 hover:bg-slate-50
+    dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  @apply rounded-full border-2 border-transparent bg-slate-300 bg-clip-padding dark:bg-slate-700;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop {
+  animation: pop 0.16s ease-out;
+}

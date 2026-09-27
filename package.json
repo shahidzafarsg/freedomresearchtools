@@ -1,0 +1,44 @@
+{
+  "name": "freedomresearchtools",
+  "productName": "FreedomResearchTools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PRISMA flow diagrams and research Gantt charts for students and researchers, with guided wizards, many designs and themes, and 4K image export.",
+  "author": {
+    "name": "Shahid Zafar",
+    "url": "https://freedomsoft.uk"
+  },
+  "homepage": "https://freedomsoft.uk/freedomresearchtools",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shahidzafarsg/freedomresearchtools.git"
+  },
+  "license": "PolyForm-Strict-1.0.0",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "icon": "electron scripts/make-icon.cjs",
+    "app": "npm run build && electron .",
+    "app:dev": "electron . --dev",
+    "app:dir": "npm run build && electron-builder --dir",
+    "app:build": "npm run build && electron-builder"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3",
+    "zustand": "^5.0.1"
+  }
+}

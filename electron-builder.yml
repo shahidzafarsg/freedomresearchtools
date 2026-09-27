@@ -1,0 +1,65 @@
+appId: uk.freedomsoft.freedomresearchtools
+productName: FreedomResearchTools
+copyright: Copyright © 2026 Shahid Zafar (freedomsoft.uk)
+
+directories:
+  output: release
+  buildResources: build
+
+# The packaged app is the Vite build plus the main process, nothing else.
+files:
+  - dist/**/*
+  - electron/**/*
+  - build/icon.png
+  - package.json
+
+# Documents FreedomResearchTools owns. `build/frt` is build/frt.ico on Windows
+# and build/frt.icns on a Mac.
+fileAssociations:
+  - ext: frt
+    name: FreedomResearchTools Document
+    description: FreedomResearchTools Document
+    role: Editor
+    icon: build/frt
+
+win:
+  icon: build/icon.png
+  legalTrademarks: FreedomResearchTools
+  # x64 and ARM64 installers; the ARM64 one is named apart by the build command.
+  target:
+    - target: nsis
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: FreedomResearchTools
+  license: LICENSE
+  uninstallDisplayName: FreedomResearchTools
+  deleteAppDataOnUninstall: false
+  artifactName: ${productName}-Setup-${version}.${ext}
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.education
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  # Not notarised: an ad-hoc signature, which Apple Silicon needs to run the
+  # app at all. The first launch is allowed from System Settings > Privacy &
+  # Security > Open Anyway.
+  identity: '-'
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  extendInfo:
+    NSDocumentsFolderUsageDescription: FreedomResearchTools opens and saves documents and images in your Documents folder.
+    NSDesktopFolderUsageDescription: FreedomResearchTools opens and saves documents and images on your Desktop.
+    NSDownloadsFolderUsageDescription: FreedomResearchTools opens documents from your Downloads folder.
+
+dmg:
+  title: FreedomResearchTools ${version}
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
