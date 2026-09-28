@@ -38,7 +38,7 @@ declare global {
 
 export const native: Bridge | undefined = window.frt
 export const isMac = (native?.platform ?? navigator.platform).toLowerCase().startsWith('mac') || native?.platform === 'darwin'
-export const APP_VERSION = native?.version ?? '1.0.1'
+export const APP_VERSION = native?.version ?? '1.0.2'
 
 export const DOC_FILTERS: Filter[] = [{ name: 'FreedomResearchTools document', extensions: ['frt'] }]
 
